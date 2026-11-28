@@ -51,6 +51,7 @@ public:
    static bool AcceptsNotes();
    static bool AcceptsPulses();
    static IDrawableModule* Create();
+   void LoadFaustScriptFromDataPath(std::string loadPath);
 
    // UI
    void CreateUIControls() override;
@@ -74,6 +75,8 @@ public:
    void UpdateOldControlName(std::string& oldName) override;
 
 private:
+   void LoadFaustScriptFromFile(std::string loadPath);
+
    FaustChannelArray mInChannels = { 0 };
    FaustChannelArray mOutChannels = { 0 };
 

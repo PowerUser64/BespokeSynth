@@ -74,6 +74,7 @@ struct SpawnListManager
    void SetModuleFactory(ModuleFactory* factory);
    void SetUpPrefabsDropdown();
    void SetUpPluginsDropdown();
+   void SetUpFaustScriptsDropdown();
 
    const std::vector<SpawnList*>& GetDropdowns() const { return mDropdowns; }
 
@@ -86,6 +87,7 @@ struct SpawnListManager
    SpawnList mOtherModules;
    SpawnList mPlugins;
    SpawnList mPrefabs;
+   SpawnList mFaustScripts;
 
 private:
    std::vector<SpawnList*> mDropdowns;

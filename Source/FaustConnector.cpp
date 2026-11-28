@@ -33,6 +33,7 @@
 #include "SynthGlobals.h"
 #include "ofxJSONElement.h"
 #include <cassert>
+#include <string>
 
 FaustConnector::~FaustConnector() {};
 
@@ -55,6 +56,19 @@ IDrawableModule* FaustConnector::Create()
 {
    FaustConnector* ret = new FaustConnector();
    return ret;
+}
+
+void FaustConnector::LoadFaustScriptFromDataPath(std::string loadPath)
+{
+   LoadFaustScriptFromFile(ofToDataPath(loadPath));
+}
+
+void FaustConnector::LoadFaustScriptFromFile(std::string loadPath)
+{
+   juce::File dspFile(loadPath);
+   assert(dspFile.existsAsFile());
+   std::string dspString = dspFile.loadFileAsString().toStdString();
+   UpdateDspFromString(dspString);
 }
 
 void FaustConnector::CreateUIControls()

@@ -45,7 +45,8 @@ public:
       Prefab,
       Plugin,
       MidiController,
-      Preset
+      Preset,
+      FaustScript,
    };
 
    struct Spawnable
@@ -94,11 +95,13 @@ public:
    ModuleInfo GetModuleInfo(std::string typeName);
    bool IsExperimental(std::string typeName);
    static void GetPrefabs(std::vector<Spawnable>& prefabs);
+   static void GetFaustScripts(std::vector<Spawnable>& faustScripts);
    static void GetPresets(std::vector<Spawnable>& presets);
    static std::string FixUpTypeName(std::string typeName);
 
    static constexpr const char* kPluginSuffix = "[plugin]";
    static constexpr const char* kPrefabSuffix = "[prefab]";
+   static constexpr const char* kFaustScriptSuffix = "[faust]";
    static constexpr const char* kMidiControllerSuffix = "[midicontroller]";
    static constexpr const char* kEffectChainSuffix = "[effectchain]";
 

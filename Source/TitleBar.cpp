@@ -24,7 +24,9 @@
 //
 
 #include "TitleBar.h"
+#include "IDrawableModule.h"
 #include "ModularSynth.h"
+#include "OpenFrameworksPort.h"
 #include "SynthGlobals.h"
 #include "Profiler.h"
 #include "ModuleFactory.h"
@@ -209,6 +211,7 @@ SpawnListManager::SpawnListManager(IDropdownListener* owner)
 , mPlugins(owner, 0, 0, kPluginsDropdownLabel, kModuleCategory_Synth, true)
 , mOtherModules(owner, 0, 0, "other:", kModuleCategory_Other, true)
 , mPrefabs(owner, 0, 0, "prefabs:", kModuleCategory_Other, false)
+, mFaustScripts(owner, 0, 0, "faustscripts:", kModuleCategory_Other, false)
 {
 }
 
@@ -220,10 +223,11 @@ void SpawnListManager::SetModuleFactory(ModuleFactory* factory)
    mAudioModules.SetList(factory->GetSpawnableModules(kModuleCategory_Audio));
    mModulatorModules.SetList(factory->GetSpawnableModules(kModuleCategory_Modulator));
    mPulseModules.SetList(factory->GetSpawnableModules(kModuleCategory_Pulse));
-   mOtherModules.SetList(factory->GetSpawnableModules(kModuleCategory_Other));
+   mOtherModules.SetList(factory->GetSpawnableModules(kModuleCategory_Synth));
 
    SetUpPluginsDropdown();
    SetUpPrefabsDropdown();
+   SetUpFaustScriptsDropdown();
 
    mDropdowns.push_back(&mInstrumentModules);
    mDropdowns.push_back(&mNoteModules);
@@ -238,6 +242,7 @@ void SpawnListManager::SetModuleFactory(ModuleFactory* factory)
 #endif
    mDropdowns.push_back(&mOtherModules);
    mDropdowns.push_back(&mPrefabs);
+   mDropdowns.push_back(&mFaustScripts);
 }
 
 void SpawnListManager::SetUpPrefabsDropdown()
@@ -284,6 +289,13 @@ void SpawnListManager::SetUpPluginsDropdown()
    mPlugins.GetList()->AddSeparator(1);
    if (!recentPlugins.empty())
       mPlugins.GetList()->AddSeparator((int)recentPlugins.size() + 1);
+}
+
+void SpawnListManager::SetUpFaustScriptsDropdown()
+{
+   std::vector<ModuleFactory::Spawnable> faustScripts;
+   ModuleFactory::GetFaustScripts(faustScripts);
+   mFaustScripts.SetList(faustScripts);
 }
 
 void TitleBar::ListLayouts()
@@ -659,6 +671,9 @@ void TitleBar::RefreshSpawnList(DropdownList* list)
 
    if (list == mSpawnLists.mPrefabs.GetList())
       mSpawnLists.SetUpPrefabsDropdown();
+
+   if (list == mSpawnLists.mPrefabs.GetList())
+      mSpawnLists.SetUpFaustScriptsDropdown();
 }
 
 void TitleBar::DropdownUpdated(DropdownList* list, int oldVal, double time)
