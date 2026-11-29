@@ -68,7 +68,28 @@ void FaustConnector::LoadFaustScriptFromFile(std::string loadPath)
    juce::File dspFile(loadPath);
    assert(dspFile.existsAsFile());
    std::string dspString = dspFile.loadFileAsString().toStdString();
+   mEditMode = false;
+   mDspEditorBox->SetText(dspString);
+
+   UpdateDspName(loadPath);
+
    UpdateDspFromString(dspString);
+}
+
+void FaustConnector::UpdateDspName(std::string path)
+{
+   std::vector<std::string> tokens = ofSplitString(path, GetPathSeparator());
+   mDspName = tokens[tokens.size() - 1];
+   ofStringReplace(mDspName, ".dsp", "");
+}
+
+std::string FaustConnector::GetTitleLabel() const
+{
+   if (mDspName != "")
+   {
+      return "faust: " + mDspName;
+   }
+   return "faust";
 }
 
 void FaustConnector::CreateUIControls()
@@ -159,6 +180,9 @@ void FaustConnector::HandleFaustError()
 
    ofLog() << "Faust error:" << '\n'
            << mDspDoubleBuf.GetBackBuffer().GetErrorString();
+
+   mEditMode = true;
+   mDspEditorBox->SetError(true);
 }
 
 bool FaustConnector::IsEnabled() const
