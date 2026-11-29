@@ -59,6 +59,7 @@ public:
    void DrawModule() override;
    void CheckboxUpdated(Checkbox* checkbox, double time) override;
    void TextEntryComplete(TextEntry* entry) override;
+   std::string GetTitleLabel() const override;
 
    // UI: Editor
    void ExecuteCode() override;
@@ -76,6 +77,7 @@ public:
 
 private:
    void LoadFaustScriptFromFile(std::string loadPath);
+   void UpdateDspName(std::string path);
 
    FaustChannelArray mInChannels = { 0 };
    FaustChannelArray mOutChannels = { 0 };
@@ -102,6 +104,7 @@ private:
    static constexpr int mUiControlsWidth = mUiLayoutWidthCheckbox + mUiLayoutSpacing;
    static constexpr int mUiControlsHeight = 15;
 
+   std::string mDspName{ "" };
    bool mEditMode = true;
    PoliteDoubleBuffer<FaustDSP> mDspDoubleBuf;
    FaustUI mDspUi;
