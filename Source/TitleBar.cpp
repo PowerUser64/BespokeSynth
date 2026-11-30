@@ -672,7 +672,7 @@ void TitleBar::RefreshSpawnList(DropdownList* list)
    if (list == mSpawnLists.mPrefabs.GetList())
       mSpawnLists.SetUpPrefabsDropdown();
 
-   if (list == mSpawnLists.mPrefabs.GetList())
+   if (list == mSpawnLists.mFaustScripts.GetList())
       mSpawnLists.SetUpFaustScriptsDropdown();
 }
 
