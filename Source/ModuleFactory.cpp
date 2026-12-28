@@ -910,6 +910,24 @@ void ModuleFactory::GetFaustScripts(std::vector<ModuleFactory::Spawnable>& faust
 }
 
 //static
+void ModuleFactory::GetUserContent(std::vector<ModuleFactory::Spawnable>& userContent)
+{
+   //the user-generated content categories: prefabs, faust scripts, and presets
+   std::vector<Spawnable> prefabs;
+   GetPrefabs(prefabs);
+   std::vector<Spawnable> faustScripts;
+   GetFaustScripts(faustScripts);
+   std::vector<Spawnable> presets;
+   GetPresets(presets);
+
+   userContent.reserve(prefabs.size() + faustScripts.size() + presets.size());
+   userContent.insert(userContent.end(), prefabs.begin(), prefabs.end());
+   userContent.insert(userContent.end(), faustScripts.begin(), faustScripts.end());
+   userContent.insert(userContent.end(), presets.begin(), presets.end());
+   std::sort(userContent.begin(), userContent.end(), Spawnable::CompareAlphabetical);
+}
+
+//static
 void ModuleFactory::GetPresets(std::vector<ModuleFactory::Spawnable>& presets)
 {
    using namespace juce;

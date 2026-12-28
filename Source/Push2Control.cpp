@@ -125,7 +125,7 @@ void Push2Control::CreateUIControls()
    mSpawnModuleControls.push_back(mSpawnLists.mPulseModules.GetList());
    mSpawnModuleControls.push_back(mSpawnLists.mPlugins.GetList());
    mSpawnModuleControls.push_back(mSpawnLists.mOtherModules.GetList());
-   mSpawnModuleControls.push_back(mSpawnLists.mPrefabs.GetList());
+   mSpawnModuleControls.push_back(mSpawnLists.mUser.GetList());
 
    for (size_t i = 0; i < mModuleGridManualCables.size(); ++i)
    {
@@ -970,7 +970,7 @@ ModuleCategory Push2Control::GetModuleTypeForSpawnList(IUIControl* control)
       moduleType = kModuleCategory_Other;
    if (control == mSpawnLists.mPlugins.GetList())
       moduleType = kModuleCategory_Synth;
-   if (control == mSpawnLists.mPrefabs.GetList())
+   if (control == mSpawnLists.mUser.GetList())
       moduleType = kModuleCategory_Other;
    return moduleType;
 }

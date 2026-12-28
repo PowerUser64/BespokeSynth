@@ -100,6 +100,7 @@ public:
    static void GetPrefabs(std::vector<Spawnable>& prefabs);
    static void GetFaustScripts(std::vector<Spawnable>& faustScripts);
    static void GetPresets(std::vector<Spawnable>& presets);
+   static void GetUserContent(std::vector<Spawnable>& userContent);
    static std::string FixUpTypeName(std::string typeName);
 
    static constexpr const char* kPluginSuffix = "[plugin]";
