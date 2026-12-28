@@ -548,6 +548,7 @@ ModuleFactory::ModuleFactory()
    REGISTER(PatternExplorer, patternexplorer, kModuleCategory_Instrument);
    REGISTER(PulseDecider, pulsedecider, kModuleCategory_Pulse);
    REGISTER(FaustConnector, faustconnector, kModuleCategory_Audio);
+   REGISTER(FaustConnector, faust, kModuleCategory_Audio);
 
    //REGISTER_EXPERIMENTAL(MidiPlayer, midiplayer, kModuleCategory_Instrument);
    REGISTER_HIDDEN(Autotalent, autotalent, kModuleCategory_Audio);
@@ -822,6 +823,10 @@ ModuleCategory ModuleFactory::GetModuleCategory(Spawnable spawnable)
          return kModuleCategory_Other;
          break;
 
+      case SpawnMethod::FaustScript:
+         return kModuleCategory_Synth;
+         break;
+
       case SpawnMethod::Preset:
          return mFactoryMap[spawnable.mPresetModuleType].mCategory;
          break;
@@ -880,6 +885,28 @@ void ModuleFactory::GetPrefabs(std::vector<ModuleFactory::Spawnable>& prefabs)
       }
    }
    std::sort(prefabs.begin(), prefabs.end(), Spawnable::CompareAlphabetical);
+}
+
+//static
+void ModuleFactory::GetFaustScripts(std::vector<ModuleFactory::Spawnable>& faustScripts)
+{
+   using namespace juce;
+   File dir(ofToDataPath("scripts/faust"));
+   Array<File> files;
+   dir.findChildFiles(files, File::findFiles, false);
+   // build list of files for the dropdown
+   for (auto& file : files)
+   {
+      if (file.getFileExtension() == ".dsp")
+      {
+         ModuleFactory::Spawnable spawnable;
+         spawnable.mLabel = file.getFileName().toStdString();
+         spawnable.mDecorator = kFaustScriptSuffix;
+         spawnable.mSpawnMethod = SpawnMethod::FaustScript;
+         faustScripts.push_back(spawnable);
+      }
+   }
+   std::sort(faustScripts.begin(), faustScripts.end(), Spawnable::CompareAlphabetical);
 }
 
 //static
