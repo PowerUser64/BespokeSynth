@@ -43,7 +43,6 @@ public:
          return mBuffers[channel];
       return GetOrAllocateChannel(channel);
    }
-   float** GetAllChannels();
 
    void Clear() const;
 
