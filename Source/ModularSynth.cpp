@@ -1,4 +1,5 @@
 #include "ModularSynth.h"
+#include "FaustConnector.h"
 #include "FileUtils.h"
 #include "IAudioSource.h"
 #include "OpenFrameworksPort.h"
@@ -271,6 +272,7 @@ void ModularSynth::Setup(juce::AudioDeviceManager* globalAudioDeviceManager, juc
    juce::File(ofToDataPath("recordings")).createDirectory();
    juce::File(ofToSamplePath("")).createDirectory();
    juce::File(ofToDataPath("scripts")).createDirectory();
+   juce::File(ofToDataPath("scripts/faust")).createDirectory();
    juce::File(ofToDataPath("internal")).createDirectory();
    juce::File(ofToDataPath("vst")).createDirectory();
    juce::File(ofToDataPath("trackorganizer")).createDirectory();
@@ -4095,6 +4097,9 @@ IDrawableModule* ModularSynth::SpawnModuleOnTheFly(ModuleFactory::Spawnable spaw
       case ModuleFactory::SpawnMethod::Prefab:
          moduleType = "prefab";
          break;
+      case ModuleFactory::SpawnMethod::FaustScript:
+         moduleType = "faust";
+         break;
       case ModuleFactory::SpawnMethod::Plugin:
          moduleType = "vstplugin";
          break;
@@ -4155,6 +4160,14 @@ IDrawableModule* ModularSynth::SpawnModuleOnTheFly(ModuleFactory::Spawnable spaw
          Prefab* prefab = dynamic_cast<Prefab*>(module);
          if (prefab != nullptr)
             prefab->LoadPrefab("prefabs" + GetPathSeparator() + spawnable.mLabel);
+      }
+      break;
+
+      case ModuleFactory::SpawnMethod::FaustScript:
+      {
+         FaustConnector* faustScript = dynamic_cast<FaustConnector*>(module);
+         if (faustScript != nullptr)
+            faustScript->LoadFaustScriptFromDataPath("scripts" + GetPathSeparator() + "faust" + GetPathSeparator() + spawnable.mLabel);
       }
       break;
 
