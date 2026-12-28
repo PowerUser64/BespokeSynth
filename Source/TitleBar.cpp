@@ -212,8 +212,7 @@ SpawnListManager::SpawnListManager(IDropdownListener* owner)
 , mPulseModules(owner, 0, 0, "pulse:", kModuleCategory_Pulse, true)
 , mPlugins(owner, 0, 0, kPluginsDropdownLabel, kModuleCategory_Synth, true)
 , mOtherModules(owner, 0, 0, "other:", kModuleCategory_Other, true)
-, mPrefabs(owner, 0, 0, "prefabs:", kModuleCategory_Other, false)
-, mFaustScripts(owner, 0, 0, "faustscripts:", kModuleCategory_Other, false)
+, mUser(owner, 0, 0, "user:", kModuleCategory_Other, false)
 {
 }
 
@@ -228,8 +227,7 @@ void SpawnListManager::SetModuleFactory(ModuleFactory* factory)
    mOtherModules.SetList(factory->GetSpawnableModules(kModuleCategory_Synth));
 
    SetUpPluginsDropdown();
-   SetUpPrefabsDropdown();
-   SetUpFaustScriptsDropdown();
+   SetUpUserDropdown();
 
    mDropdowns.push_back(&mInstrumentModules);
    mDropdowns.push_back(&mNoteModules);
@@ -243,15 +241,7 @@ void SpawnListManager::SetModuleFactory(ModuleFactory* factory)
    mPlugins.GetList()->SetShowing(false); //nothing to list, and "manage plugins..." would open a scanner with no formats
 #endif
    mDropdowns.push_back(&mOtherModules);
-   mDropdowns.push_back(&mPrefabs);
-   mDropdowns.push_back(&mFaustScripts);
-}
-
-void SpawnListManager::SetUpPrefabsDropdown()
-{
-   std::vector<ModuleFactory::Spawnable> prefabs;
-   ModuleFactory::GetPrefabs(prefabs);
-   mPrefabs.SetList(prefabs);
+   mDropdowns.push_back(&mUser);
 }
 
 void SpawnListManager::SetUpPluginsDropdown()
@@ -293,11 +283,11 @@ void SpawnListManager::SetUpPluginsDropdown()
       mPlugins.GetList()->AddSeparator((int)recentPlugins.size() + 1);
 }
 
-void SpawnListManager::SetUpFaustScriptsDropdown()
+void SpawnListManager::SetUpUserDropdown()
 {
-   std::vector<ModuleFactory::Spawnable> faustScripts;
-   ModuleFactory::GetFaustScripts(faustScripts);
-   mFaustScripts.SetList(faustScripts);
+   std::vector<ModuleFactory::Spawnable> userContent;
+   ModuleFactory::GetUserContent(userContent);
+   mUser.SetList(userContent);
 }
 
 void TitleBar::ListLayouts()
@@ -699,11 +689,8 @@ void TitleBar::RefreshSpawnList(DropdownList* list)
    if (list == mSpawnLists.mPlugins.GetList())
       mSpawnLists.SetUpPluginsDropdown();
 
-   if (list == mSpawnLists.mPrefabs.GetList())
-      mSpawnLists.SetUpPrefabsDropdown();
-
-   if (list == mSpawnLists.mFaustScripts.GetList())
-      mSpawnLists.SetUpFaustScriptsDropdown();
+   if (list == mSpawnLists.mUser.GetList())
+      mSpawnLists.SetUpUserDropdown();
 }
 
 void TitleBar::DropdownUpdated(DropdownList* list, int oldVal, double time)
