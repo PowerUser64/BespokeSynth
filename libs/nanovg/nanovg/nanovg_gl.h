@@ -1124,6 +1124,15 @@ static void glnvg__setUniforms(GLNVGcontext* gl, int uniformOffset, int image)
 #endif
 static int glnvg__framebufferHasStencil(GLNVGcontext* gl)
 {
+	// bespoke: when the host flags that the default framebuffer has no stencil buffer,
+	// return that up front instead of querying it. Querying framebuffer attachment
+	// parameters on the default framebuffer is not legal, and the driver reports
+	// GL_INVALID_ENUM for those calls; that trips JUCE's OpenGL debug callback
+	// (juce_OpenGLContext.cpp), which asserts every frame. Honouring the flag here keeps
+	// the (equally-correct) fallback logic below from running at all.
+	if ((gl->flags & NVG_DEFAULT_FRAMEBUFFER_NO_STENCIL) != 0)
+		return 0;
+
 	GLint fbo = 0, value = 0;
 	int i;
 	for (i = 0; i < 16 && glGetError() != GL_NO_ERROR; i++) {} // clear old errors, so the ones checked below are ours
