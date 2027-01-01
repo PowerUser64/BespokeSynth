@@ -50,9 +50,13 @@
 typedef std::array<float*, FAUST_MAX_CHANNELS> FaustChannelArray;
 typedef std::vector<const char*> FaustArgv;
 
+// Bespoke-friendly interface for a Faust DSP.
+// Handles save/load.
+// Note that this class allows the DSP to exist in an error state.
 class FaustDSP
 {
 public:
+   // Save/load data for FaustDSP
    struct FaustIR
    {
       bool mIrIsInitialized = false;
@@ -115,7 +119,8 @@ public:
    }
 
 private:
-   // Manages things that require managing llvm/interpreter dsp's separately
+   // Thin wrapper for Faust DSP's.
+   // Used for handling differences between faust backends (LLVM and interpreter).
    class DspContainer
    {
    public:
